@@ -6,12 +6,15 @@ package il.ac.tau.cs.software1.polynomial;
 public class Polynomial {
 
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
+	private double[] coefficients;
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
 		// TODO (Question 1): implement
+		this.coefficients = new double[1];
+		this.coefficients[0] = 0.0;
 	}
 
 	/*
@@ -23,6 +26,10 @@ public class Polynomial {
 	 */
 	public Polynomial(double[] coefficients) {
 		// TODO (Question 1): implement
+		this.coefficients = new double[coefficients.length];
+		for (int i = 0; i < coefficients.length; i++) {
+			this.coefficients[i] = coefficients[i];
+		}
 	}
 
 	/*
@@ -31,7 +38,13 @@ public class Polynomial {
 	 */
 	public int getDegree() {
 		// TODO (Question 1): implement
-		return 0;
+		int degree = this.coefficients.length - 1;
+		while (this.coefficients[degree] == 0 && degree!=0){
+			degree = degree - 1;
+
+		}
+		
+		return degree;
 	}
 
 	/*
@@ -42,7 +55,12 @@ public class Polynomial {
 	 */
 	public double getCoefficient(int n) {
 		// TODO (Question 1): implement
-		return 0.0;
+		int coefficientsLen = this.coefficients.length - 1;
+		if (coefficientsLen < n){
+			return 0.0;
+		}
+		
+		return this.coefficients[n];
 	}
 
 	/*
@@ -53,7 +71,19 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		int coefficientsLen = this.coefficients.length - 1;
+		if (coefficientsLen < n){
+			double[] newCoefficient = new double[n+1];
+			for (int i=0; i < coefficientsLen + 1 ; i++){
+				newCoefficient[i] = this.coefficients[i];
+			}
+			
+			this.coefficients = newCoefficient;
+		}
+		this.coefficients[n] = c;
+
 	}
+
 
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
@@ -62,7 +92,29 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		return null;
+		int deg1 = this.getDegree();
+		int deg2 = polynomial.getDegree();
+		int maxDeg = Math.max(deg1 , deg2);
+		int minDeg = Math.min(deg1 , deg2);
+		double[] p = new double[maxDeg+1];
+		Polynomial p3 = new Polynomial(p);
+
+		for (int i = 0; i < minDeg + 1; i++){
+			p3.setCoefficient(i,polynomial.getCoefficient(i) + this.coefficients[i]);
+	 
+		}
+		if (maxDeg == deg1){
+			for (int i = minDeg + 1; i < maxDeg + 1; i++){
+				p3.setCoefficient(i , this.coefficients[i]);
+		}
+		}
+		else{
+		for (int i = minDeg + 1; i < maxDeg + 1; i++){
+				p3.setCoefficient(i , polynomial.getCoefficient(i));
+		
+		}
+		}
+		return p3;
 	}
 
 	/*
@@ -72,7 +124,12 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		// TODO (Question 3): implement
-		return null;
+		Polynomial p2 = new Polynomial(this.coefficients);
+		for( int i = 0; i < this.coefficients.length; i++){
+			p2.setCoefficient(i ,this.coefficients[i] * a );
+		}
+
+		return p2;
 	}
 
 	/*
@@ -80,7 +137,11 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
-		return 0.0;
+		double res = 0.0 ;
+		for( int i = 0; i < this.coefficients.length; i++){
+			res = res + this.coefficients[i] * Math.pow(x , i);
+		}
+		return res;
 	}
 
 	/*
@@ -92,7 +153,17 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		if (this.coefficients.length == 1){
+			return new Polynomial() ;
+		}
+		else{
+		double[] p = new double[this.coefficients.length - 1];
+		Polynomial p2 = new Polynomial(p);
+		for( int i = 1; i < this.coefficients.length; i++){
+			p2.setCoefficient(i-1 ,this.coefficients[i] * i );
+		}
+		return p2;
+		}
 	}
 
 	/*
@@ -102,6 +173,11 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
-		return false;
-	}
+		Polynomial p1 = this.getFirstDerivation();
+		double val1 = p1.computePolynomial(x);
+		
+		Polynomial p2 = p1.getFirstDerivation();
+		double val2 = p2.computePolynomial(x);
+		return ( val1 == 0 && val2 != 0);
+	}	
 }

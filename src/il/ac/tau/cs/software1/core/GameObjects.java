@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.core;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /*
@@ -12,6 +13,13 @@ public class GameObjects {
 	// given type, in the same order. If there are no such objects, the new list is empty.
 	public static <T extends GameObject> List<T> findAll(List<? extends GameObject> objects, Class<T> type) {
 		// TODO (Question 13): implement
-		return null;
+		List<T> res = new ArrayList<T>();
+		for( int i = 0; i < objects.size(); i++){
+			GameObject obj = objects.get(i);
+			if (type.isInstance(obj)){
+				res.add(type.cast(obj));
+			}
+		}
+		return res;
 	}
 }
